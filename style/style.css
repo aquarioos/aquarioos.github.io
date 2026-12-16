@@ -133,6 +133,11 @@ main section .skill-groups .child {
   min-width: 0;
   transform: scale(0.9);
 }
+@media (max-width: 750px) {
+  main section .skill-groups {
+    zoom: 66%;
+  }
+}
 main section a {
   color: #446688;
   text-decoration: none;
