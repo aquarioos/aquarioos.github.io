@@ -81,7 +81,7 @@ main section .skill-groups {
 main section .skill-groups .group {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(var(--group-columns, 1), minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: 3rem 0.75rem;
   margin: 0;
@@ -100,6 +100,16 @@ main section .skill-groups .group-lines line {
   stroke-width: 2;
   opacity: 0.55;
 }
+main section .skill-groups .group-children {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  align-items: center;
+  min-width: 0;
+}
+main section .skill-groups .group-children .child {
+  flex: 0 0 auto;
+}
 main section .skill-groups .parent,
 main section .skill-groups .child {
   position: relative;
@@ -114,7 +124,6 @@ main section .skill-groups .child {
   overflow-wrap: anywhere;
 }
 main section .skill-groups .parent {
-  grid-column: 1 / -1;
   font-weight: 700;
   color: white;
   background-color: navy;
@@ -122,6 +131,7 @@ main section .skill-groups .parent {
 }
 main section .skill-groups .child {
   min-width: 0;
+  transform: scale(0.9);
 }
 main section a {
   color: #446688;
