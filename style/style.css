@@ -47,9 +47,15 @@ main h1 {
 }
 main section {
   margin: 2rem;
-  transition: 0.4s;
   width: 50%;
   text-align: left;
+  opacity: 0.5;
+  pointer-events: none;
+  transition: width 0.4s ease-in-out, opacity 0.4s ease-in-out var(--reveal-delay, 0ms);
+}
+main.sections-loaded > section {
+  opacity: 1;
+  pointer-events: auto;
 }
 @media (max-width: 750px) {
   main section {
@@ -67,6 +73,55 @@ main section h2:hover {
 main section .items {
   display: none;
   margin: 0;
+}
+main section .skill-groups {
+  display: grid;
+  gap: 0.75rem;
+}
+main section .skill-groups .group {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--group-columns, 1), minmax(0, 1fr));
+  align-items: center;
+  gap: 3rem 0.75rem;
+  margin: 0;
+  padding: 1rem 0;
+}
+main section .skill-groups .group-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+main section .skill-groups .group-lines line {
+  stroke: currentColor;
+  stroke-width: 2;
+  opacity: 0.55;
+}
+main section .skill-groups .parent,
+main section .skill-groups .child {
+  position: relative;
+  z-index: 1;
+  justify-self: center;
+  max-width: 100%;
+  padding: 0.65rem 1.25rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  background-color: gainsboro;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+main section .skill-groups .parent {
+  grid-column: 1 / -1;
+  font-weight: 700;
+  color: white;
+  background-color: navy;
+  border: none;
+}
+main section .skill-groups .child {
+  min-width: 0;
 }
 main section a {
   color: #446688;
